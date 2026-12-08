@@ -34,7 +34,7 @@ run_check() {
 # Host effects needed for local persistence are allowed; network/AI/process are not.
 for test_file in tests/*_tests.kujo; do
   run_check "${test_file##*/}" "$KUJO_BIN" test-run "$test_file" -v \
-    --untrusted --allow-fs-read --allow-fs-write --allow-fs-delete --allow-clock
+    --untrusted --allow-fs-read --allow-fs-write --allow-fs-delete --allow-clock --allow-env-read
 done
 run_check fixtures "$KUJO_BIN" test
 printf 'Offline checks: %s total, %s failed. Logs: %s\n' "$checks" "$failures" "$LOG_DIR"
