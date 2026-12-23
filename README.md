@@ -1,12 +1,14 @@
 # Agents SDK
 
-[![Version](https://img.shields.io/badge/version-1.1.3-black)](https://github.com/kujolang/agents-sdk/releases/tag/v1.1.3)
+[![Version](https://img.shields.io/badge/version-1.1.4-black)](https://github.com/kujolang/agents-sdk/releases/tag/v1.1.4)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 
 Build Kujo agents with tools, approvals, handoffs, retrieval, stores, and budgets.
 Agents SDK coordinates the run; your application supplies model callbacks,
 credentials, permissions, and persistence backends.
+
+**1.1.4** verifies Kujo 1.11.0 and Ability 1.3.1, checks budgets before retries and preserves retrieval status and telemetry identity.
 
 **1.1.3** fixes approval and handoff boundaries, state recovery, storage collisions,
 source-text preservation, retries, and token accounting. It keeps the public API
@@ -18,7 +20,7 @@ changes and upgrade guidance.
 Use Kujo **1.6.0 or newer** and Kennel **1.1.0 or newer**:
 
 ```bash
-kennel add agents-sdk@1.1.3
+kennel add github:kujolang/agents-sdk@v1.1.4 --alias agents-sdk
 kennel install
 ```
 

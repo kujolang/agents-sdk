@@ -7,7 +7,8 @@ from src.agents.tracing.lifecycle import create_lifecycle_spool
 }
 
 test "live metadata sink observes starts, isolates failures and bounds spool" {
-path := env_or("LIFECYCLE_TEST_LOG", "/tmp/kujo-lifecycle-contract.jsonl")
+folder := create_temp_dir(".", ".lifecycle-test-")
+path := folder + "/events.jsonl"
 write_file(path, "", true)
 options := {"producer_instance": "contract-session", "on_lifecycle": func(event) { append_file(path, to_json(event) + "\n") }, "retrieval_provider": create_retrieval_provider_interface({"retrieve_fn": func(provider, query, options) {
     journal := read_file(path)
@@ -40,6 +41,10 @@ sink := create_lifecycle_spool(small, 10)
 sink({"metadata": "over-quota"})
 assert(file_size(small) == 0, "spool exceeded byte bound")
 assert(file_exists(small + ".gap"), "overflow must be visible")
+delete_file(small + ".gap")
+delete_file(small)
+delete_file(path)
+os_rmdir(folder)
 }
 
 test "handoff observation preserves parent, child and explicit task identity" {

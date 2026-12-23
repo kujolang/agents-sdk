@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.1.4 - 2026-12-23
 
+- Isolate lifecycle spool tests in a private temporary directory without requiring environment access.
+- Verify compatibility with the official Kujo 1.11.0 release.
+- Check budgets and timeouts before retries, classify malformed retrieval responses and preserve distinct Watchdog identities. Pin Ability 1.3.1.
 - Add an offline maintenance example covering approval, sanitization, isolated stores, cleanup-plan artifacts, and lifecycle budgets.
 
 ## 1.1.3 — 2026-10-13
